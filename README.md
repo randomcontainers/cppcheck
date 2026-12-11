@@ -72,7 +72,7 @@ Not included: rules support, the Qt GUI (`cppcheck-gui`), the man page and Cppch
 
 ## Default or slim
 
-Cppcheck's default image adds no other tools, so `latest` and `slim` are the same image, with the contents listed above. Use `latest` to run it and the `slim` tags as a base for your own image.
+Cppcheck's default image adds no other tools, so `latest` and `slim` are the same image, with the contents listed above. Use `latest` to run it and the `slim` tags as a base for your own image. The default image of [Lizard](https://github.com/randomcontainers/lizard) includes this build of Cppcheck.
 
 ## Tags
 
