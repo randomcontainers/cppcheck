@@ -17,12 +17,12 @@ upstream:
   tag-pattern: '^2\.(\d+\.\d+)$'
   version-template: '2.{1}'
   versioning: semver
-  version: 2.23.0
+  version: 2.23.1
   # Cppcheck publishes only a Windows installer, so the build clones the tag.
   git:
     url: https://github.com/cppcheck-opensource/cppcheck.git
     tag: '{version}'
-    commit: a49ebecab666e1a8db3341277cb72edaff372d60
+    commit: b2fa303dfc82a80cb8a019a04165c41e0c3a72c1
 image:
   entrypoint: [cppcheck]
   cmd: [--help]
