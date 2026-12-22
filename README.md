@@ -148,7 +148,7 @@ Each platform image also carries an SPDX SBOM that lists every distro package wi
 docker buildx imagetools inspect ghcr.io/randomcontainers/cppcheck:latest --format '{{ json .SBOM }}'
 ```
 
-Cppcheck's GitHub releases carry only a Windows installer, and some patch releases, such as 2.21.1, exist only as git tags. The tags are not signed, so each version is pinned to the commit of its tag. The build clones the `<version>` tag of [cppcheck-opensource/cppcheck](https://github.com/cppcheck-opensource/cppcheck) and stops unless the tag points to the commit recorded in `package.yml`, so a tag that is moved after the version was picked up fails the build. The commit is also in `/usr/local/share/randomcontainers/cppcheck/buildinfo`.
+Cppcheck's GitHub releases carry only a Windows installer, and some patch releases, such as 2.21.1, exist only as git tags. The tags are not signed, so each version is pinned to the commit of its tag. The build clones the `<version>` tag of [cppcheck-opensource/cppcheck](https://github.com/cppcheck-opensource/cppcheck) and stops unless the tag points to the commit recorded in `package.yml`, so a tag that is moved after the version was picked up fails the build. The commit is also in `/usr/local/share/randomcontainers/cppcheck/buildinfo`. Upstream tagged 2.23.1 without raising the version number in the source, so `cppcheck --version` prints `Cppcheck 2.23.0` in the 2.23.1 images.
 
 ## Updates
 

@@ -29,7 +29,9 @@ image:
 test:
   - |
     cppcheck --version > version.txt
-    test "$(cat version.txt)" = "Cppcheck $VERSION" || { echo "expected Cppcheck $VERSION, got: $(cat version.txt)" >&2; exit 1; }
+    # 2.23.1 was tagged without raising the version number, so it reports 2.23.0.
+    case "$VERSION" in 2.23.1) reported=2.23.0 ;; *) reported=$VERSION ;; esac
+    test "$(cat version.txt)" = "Cppcheck $reported" || { echo "expected Cppcheck $reported, got: $(cat version.txt)" >&2; exit 1; }
     cppcheck --filesdir > filesdir.txt
     test "$(cat filesdir.txt)" = /usr/local/share/cppcheck || { echo "unexpected FILESDIR: $(cat filesdir.txt)" >&2; exit 1; }
     command -v cppcheck-htmlreport > /dev/null || { echo 'cppcheck-htmlreport is missing' >&2; exit 1; }

@@ -41,6 +41,8 @@ ARG JOBS
 # behave the same. tinyxml2 is the bundled copy. FILESDIR is compiled in as the
 # directory with cfg/, platforms/ and addons/. DISABLE_DMAKE stops the build
 # from regenerating upstream's Makefile.
+# Upstream tagged 2.23.1 without raising the version number in the source, so
+# that release reports itself as 2.23.0.
 RUN set -- \
       -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
@@ -60,7 +62,9 @@ RUN set -- \
     DESTDIR=/out cmake --install build --strip; \
     out=/out/usr/local; \
     "$out/bin/cppcheck" --version > /tmp/cppcheck-version; \
-    grep -Fqx "Cppcheck ${VERSION}" /tmp/cppcheck-version || { cat /tmp/cppcheck-version >&2; exit 1; }; \
+    case "${VERSION}" in 2.23.1) reported=2.23.0 ;; *) reported="${VERSION}" ;; esac; \
+    grep -Fqx "Cppcheck ${reported}" /tmp/cppcheck-version \
+      || { echo "expected Cppcheck ${reported}, got: $(cat /tmp/cppcheck-version)" >&2; exit 1; }; \
     test "$("$out/bin/cppcheck" --filesdir)" = /usr/local/share/cppcheck \
       || { echo "cppcheck was built with another FILESDIR" >&2; exit 1; }; \
     for f in cfg/std.cfg cfg/posix.cfg platforms/avr8.xml addons/cppcheckdata.py addons/misra.py; do \
