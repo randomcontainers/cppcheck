@@ -152,7 +152,7 @@ Cppcheck's GitHub releases carry only a Windows installer, and some patch releas
 
 ## Updates
 
-The project checks the tags of [cppcheck-opensource/cppcheck](https://github.com/cppcheck-opensource/cppcheck) every 15 minutes. A release is picked up once its tag is 24 hours old. The new version and the commit of its tag are then committed to `package.yml` and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built.
+The project checks the tags of [cppcheck-opensource/cppcheck](https://github.com/cppcheck-opensource/cppcheck) several times a day. A release is picked up once its tag is 24 hours old. The new version and the commit of its tag are then committed to `package.yml` and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built.
 
 The images of the current version are also rebuilt when the Ubuntu or Alpine base image changes and at least every 7 days, so distro security fixes reach the current tags.
 
